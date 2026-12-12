@@ -7,7 +7,7 @@
  */
 
 // --------------------------------------------------------------------------
-// 1. Illustrated Portrait Avatars & 20 FAQ Data Store
+// 1. Illustrated Portrait Avatars Data Store
 // --------------------------------------------------------------------------
 
 const ILLUSTRATED_AVATARS = {
@@ -44,94 +44,6 @@ const ILLUSTRATED_AVATARS = {
     svg: `<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#581C87"/><path d="M15 58c3-11 10-16 17-16s14 5 17 16" fill="#10B981"/><circle cx="32" cy="29" r="10.5" fill="#FBD38D"/><path d="M21 25c0-6 5-10 11-10s11 4 11 10c-2-1.5-6-2.5-11-2.5S23 23.5 21 25z" fill="#18181B"/><circle cx="28.5" cy="29" r="1.3" fill="#18181B"/><circle cx="35.5" cy="29" r="1.3" fill="#18181B"/><path d="M29 34c2 1.6 4 1.6 6 0" stroke="#7C2D12" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`
   }
 };
-
-const FAQ_ITEMS = [
-  {
-    q: "1. What is Arthiva and how does it help manage personal finances?",
-    a: "Arthiva Money is an India-first personal finance planner built for salaried professionals and households. While most expense trackers only look backward ('where did my money go?'), Arthiva looks forward to answer 'can I afford what is coming up before payday?' by protecting your upcoming bills, EMIs, SIPs, and savings goals first."
-  },
-  {
-    q: "2. How is Safe to Spend calculated?",
-    a: "Safe to Spend = Current Available Balance − Yet to Pay Commitments (unpaid bills due strictly before your next payday) − Planned Savings Allocation remaining for the current cycle. You can tap 'See how this is calculated' on the Home hero card at any time for an itemized breakdown."
-  },
-  {
-    q: "3. How do pay cycles and payday settings work?",
-    a: "Arthiva adapts to your exact salary date (1st, 5th, 7th, 10th, 15th, 20th, 25th, 28th, 30th, or last day of the month). When you select a payday such as the 30th, Arthiva automatically clamps shorter months (such as February) and calculates your exact remaining days and daily pace until your next salary credit."
-  },
-  {
-    q: "4. What is the difference between Yet to Pay, Upcoming Bills, and Paid?",
-    a: "• Yet to Pay: Commitments due in the current pay cycle before your upcoming payday that are still unpaid (deducted from Safe to Spend).\n• Paid: Commitments already settled during the current cycle.\n• Upcoming Commitments (Next Cycle): Bills due on or after your next payday, covered by your next salary."
-  },
-  {
-    q: "5. How do I update my current balance?",
-    a: "Tap the 'Current Available Balance' card on the Home screen or tap the '+' FAB → 'Check-in Balance'. Enter your latest bank balance directly, choose one of the 9 audit reasons (such as Salary received, Expense, or Correction), and save. Every adjustment is logged in your monthly grouped history."
-  },
-  {
-    q: "6. How does balance adjustment history work?",
-    a: "Whenever you update your balance manually, log a quick expense with balance deduction enabled, or contribute to a savings goal from your balance, Arthiva appends an immutable audit record grouped by month & year showing previous balance, new balance, net change (+/−), reason, and source."
-  },
-  {
-    q: "7. How do I add or edit financial commitments?",
-    a: "Go to the Commitments tab or tap the '+' button and choose 'Add Commitment / Bill'. Enter the bill title, amount, due date, category, recurrence, and payment method (UPI Mandate, Auto-debit, etc.). Tap any existing bill to Mark as Paid, Reschedule with the calendar picker, Move to Next Cycle, or Skip this cycle."
-  },
-  {
-    q: "8. How do I create custom commitment or spending categories?",
-    a: "You can create custom categories from Onboarding Step 2, the Commitments tab, the Plan tab ('+ Add Category'), or inside the Quick Log sheet. Choose whether it is a Fixed Commitment or Flexible Spending category, set an optional monthly budget limit, and it immediately appears across all dropdowns and insights."
-  },
-  {
-    q: "9. How do I log an expense or split an expense across categories?",
-    a: "Tap '+ Quick Log' on the Plan screen or the '+' button. Choose 'Single Category' for regular purchases or switch to 'Split (2 Categories)' to divide a single bill (e.g. a supermarket run with groceries and personal items) across two categories with live math validation ensuring the split equals the total."
-  },
-  {
-    q: "10. How do savings goals and target dates work?",
-    a: "Each savings goal tracks your Target Amount, Current Saved, Remaining Amount, Target Date, and Planned Contribution per cycle. Arthiva's feasibility engine compares your planned contribution against the number of pay cycles left before your target date and flags whether you are On Track, At Risk, or Need Adjustment."
-  },
-  {
-    q: "11. How do I contribute a custom amount to a savings goal?",
-    a: "On the Home screen's Savings Goals section, tap 'Contribute' on any goal. You can type any custom rupee amount (e.g., ₹500, ₹1,750, ₹3,200) or tap a quick-fill shortcut, and optionally deduct it from your current bank balance. Creating a new goal is kept completely separate via '+ New Goal'."
-  },
-  {
-    q: "12. How are recommended savings contributions calculated?",
-    a: "Arthiva divides your remaining goal balance by the number of pay cycles remaining until your target date to find the timeline-required contribution. It then checks your disposable capacity (Take-Home Income minus essential commitments and flexible budgets) to recommend a realistic contribution per cycle."
-  },
-  {
-    q: "13. How does automatic expense tracking work?",
-    a: "Automatic tracking is strictly opt-in and OFF by default. If enabled under Profile → Privacy & Automatic Expense Tracking, Arthiva can parse transaction alerts from consented sources (Bank AA, SMS, Gmail receipts, or WhatsApp merchant alerts), auto-categorize merchants, and deduplicate multi-channel alerts for the same purchase."
-  },
-  {
-    q: "14. What permissions are required for Bank, SMS, Gmail, or WhatsApp tracking?",
-    a: "Enabling any source requires completing a 5-step security & consent wizard: Mobile OTP verification, Email OTP verification, explicit DPDP/RBI-aligned consent disclosure, and source-specific authorization. Web browsers cannot read native SMS or WhatsApp directly without platform integration, which is transparently disclosed."
-  },
-  {
-    q: "15. How can I revoke permissions or disable automatic tracking?",
-    a: "Open Profile → Privacy & Automatic Expense Tracking and switch off either the Master Toggle or any individual source toggle (Bank AA, SMS, Gmail, WhatsApp), or click 'Disconnect'. You can also click 'Delete Imported Data' to purge all auto-detected transactions immediately."
-  },
-  {
-    q: "16. How do PIN, password, fingerprint, and face unlock work?",
-    a: "When you reopen Arthiva with an active session, the App-Lock screen protects your financial data before showing the dashboard. You can unlock using your 4-digit PIN, App-Lock Password, or WebAuthn device biometrics (Fingerprint / Face ID). Manage these anytime under Profile → Security & Authentication."
-  },
-  {
-    q: "17. How do I export my Pay Cycle Recap as PDF or CSV?",
-    a: "From the Insights tab or Profile → Export Pay Cycle Recap, tap 'Export to PDF' to download a clean, multi-section PDF report (and open a printable view if needed), or tap 'Export to CSV' to download all commitments, expenses, budgets, and goals in spreadsheet format."
-  },
-  {
-    q: "18. What is included in Arthiva Basic vs Arthiva Pro?",
-    a: "Arthiva Basic (Free) includes core Safe-to-Spend math, up to 2 savings goals, manual balance check-ins, and CSV export. Arthiva Pro (₹149/mo or ₹999/yr) unlocks unlimited goals, Consent-Based Auto-Tracking & Deduplication, multi-cycle trend analytics, and PDF Pay Cycle Recaps. Arthiva Family (₹249/mo) adds shared household bills."
-  },
-  {
-    q: "19. How is my financial data stored and protected?",
-    a: "In this application, all financial records, custom categories, goals, and security preferences are stored locally in your browser's encrypted-at-rest localStorage sandboxes. Arthiva never sells your data or accesses external feeds without explicit multi-step consent."
-  },
-  {
-    q: "20. How do I delete my account or clear my stored data?",
-    a: "Scroll to the bottom of the Profile screen and expand 'Account Management & Permanent Deletion', then tap 'Delete Account & Wipe Data'. You will be asked to verify your App-Lock PIN/Password and type DELETE to permanently erase all local financial records and sessions."
-  },
-  {
-    id: "faq-unprotect-pdf",
-    q: "How do I unprotect my bank statement PDF?",
-    a: "Banks protect statements with a password, usually printed in the statement email (often a mix of your name, date of birth, PAN or customer ID). You need that password once to save an unprotected copy:\n• Chrome / Edge (any computer): Open the PDF, enter the password, press Print, choose \"Save as PDF\" as the printer, and save.\n• Mac (Preview): Open the PDF, enter the password, then File → Export as PDF and save without a password.\n• Android / iPhone: Open the PDF, enter the password, tap Share → Print, then save or share the result as a PDF.\n• Adobe Acrobat (paid): Open with the password, then Tools → Protect → Remove Security.\nThen upload the new, unprotected file to Arthiva. Your original statement stays unchanged."
-  }
-];
 
 // --------------------------------------------------------------------------
 // 2. Initial State Definition & Persistence
@@ -170,17 +82,6 @@ const DEFAULT_STATE = {
     faceUnlockEnabled: false,
     lockPolicy: "reopen",   // "reopen", "background_immediate", "background_1m"
     failedAttempts: 0
-  },
-
-  // Membership Tier (Section 8)
-  membership: {
-    tier: "Arthiva Basic",
-    billingCycle: "yearly", // "monthly" or "yearly"
-    status: "Active Member",
-    proPriceMonthly: 149,
-    proPriceYearly: 999,
-    familyPriceMonthly: 249,
-    familyPriceYearly: 1799
   },
 
   // Pay Cycle Configuration
@@ -497,23 +398,6 @@ const DEFAULT_STATE = {
     }
   ],
 
-  // Previous Pay Cycle Historical Data (for Insights Period Selector & Trends)
-  previousCycleData: {
-    periodLabel: "Previous Cycle: 1 Sep – 1 Oct 2026",
-    takeHome: 50000,
-    paidCommitments: 27500,
-    plannedCommitments: 27500,
-    savingsActual: 5000,
-    savingsPlanned: 5000,
-    expensesByCategory: {
-      "Groceries and daily essentials": 4600,
-      "Dining out and food ordering": 4100,
-      "Transport, fuel and cabs": 2400,
-      "Shopping and personal": 2200,
-      "Utilities and mobile recharge": 950
-    }
-  },
-
   // Budgets (Plan Tab)
   budgets: [
     { category: "Groceries and daily essentials", limit: 6000, icon: "shopping-bag" },
@@ -623,9 +507,6 @@ const DEFAULT_STATE = {
   selectedCommitmentId: null,
   selectedGoalId: "goal-1",
   activeExpandedCategory: null,
-  insightsPeriod: "current", // "current" or "previous"
-  insightsCategoryMode: "flexible", // "flexible" or "all"
-  selectedInsightCategory: null,
   quickExpenseMode: "single",
   isEmptyState: false,
   deviceMode: "ios",
@@ -659,9 +540,10 @@ function loadStateFromStorage() {
       state.auth = Object.assign({}, DEFAULT_STATE.auth, parsed.auth || {});
       state.auth.user = Object.assign({}, DEFAULT_STATE.auth.user, (parsed.auth && parsed.auth.user) || {});
       state.security = Object.assign({}, DEFAULT_STATE.security, parsed.security || {});
-      state.membership = Object.assign({}, DEFAULT_STATE.membership, parsed.membership || {});
       state.cycleConfig = Object.assign({}, DEFAULT_STATE.cycleConfig, parsed.cycleConfig || {});
-      state.previousCycleData = Object.assign({}, DEFAULT_STATE.previousCycleData, parsed.previousCycleData || {});
+      if (state.currentScreen === "insights" || state.currentScreen === "faq" || state.currentScreen === "subscription") {
+        state.currentScreen = "home";
+      }
       if (!Array.isArray(state.categories)) {
         state.categories = JSON.parse(JSON.stringify(DEFAULT_STATE.categories));
       }
@@ -1109,19 +991,10 @@ function renderApp() {
   // 5. Budgets Screen (Plan Tab - Expandable Categories)
   renderBudgetsScreen(fin);
 
-  // 6. Visual Insights Dashboard
-  renderInsightsScreen(fin);
-
-  // 7. Profile Screen (with Security & Auto-Tracking)
+  // 6. Profile Screen (with Security & Auto-Tracking)
   renderProfileScreen();
 
-  // 8. FAQ Screen
-  renderFAQList();
-
-  // 9. Subscription Screen
-  renderSubscriptionScreen();
-
-  // 10. Notifications Sheet
+  // 7. Notifications Sheet
   renderNotificationsSheet();
 
   // Sync toolbar sample data toggle button state with current state
@@ -2052,817 +1925,6 @@ function renderPlanRecentExpenses() {
   }).join("");
 }
 
-// --------------------------------------------------------------------------
-// 6B. Visual, Data-Driven Insights Dashboard (Section 4)
-// --------------------------------------------------------------------------
-
-const CHART_PALETTE = [
-  "#7C3AED", // Royal Purple
-  "#2563EB", // Blue
-  "#059669", // Emerald
-  "#D97706", // Amber
-  "#DB2777", // Pink
-  "#4F46E5", // Indigo
-  "#0891B2", // Cyan
-  "#EA580C"  // Orange
-];
-
-function toggleInsightsMenu() {
-  const menu = document.getElementById("insights-top-menu");
-  if (!menu) return;
-  menu.style.display = menu.style.display === "none" ? "block" : "none";
-}
-
-function toggleFullRecapTiles() {
-  const container = document.getElementById("recap-kpi-tiles-container");
-  const label = document.getElementById("recap-toggle-label");
-  if (!container) return;
-  const isHidden = container.style.display === "none";
-  container.style.display = isHidden ? "block" : "none";
-  if (label) {
-    label.textContent = isHidden ? "Hide full recap (6 key metrics) ▲" : "See full recap (6 key metrics) ▼";
-  }
-}
-
-function onInsightsPeriodChange(period) {
-  ArthivaState.insightsPeriod = period === "previous" ? "previous" : "current";
-  ArthivaState.selectedInsightCategory = null;
-  renderInsightsScreen(calculateFinancials());
-}
-
-function setInsightsCategoryMode(mode) {
-  ArthivaState.insightsCategoryMode = mode === "all" ? "all" : "flexible";
-  ArthivaState.selectedInsightCategory = null;
-  const flexBtn = document.getElementById("ins-cat-mode-flex");
-  const allBtn = document.getElementById("ins-cat-mode-all");
-  if (flexBtn) flexBtn.classList.toggle("active", ArthivaState.insightsCategoryMode === "flexible");
-  if (allBtn) allBtn.classList.toggle("active", ArthivaState.insightsCategoryMode === "all");
-  renderInsightsScreen(calculateFinancials());
-}
-
-function selectInsightCategoryDrilldown(categoryName) {
-  if (ArthivaState.selectedInsightCategory === categoryName) {
-    ArthivaState.selectedInsightCategory = null;
-  } else {
-    ArthivaState.selectedInsightCategory = categoryName;
-  }
-  renderInsightsScreen(calculateFinancials());
-}
-
-function getInsightsDataset(fin) {
-  const isPrev = ArthivaState.insightsPeriod === "previous";
-  const prev = ArthivaState.previousCycleData;
-
-  if (ArthivaState.isEmptyState) {
-    return {
-      periodLabel: "No Active Data (Empty State)",
-      income: 0,
-      paidCommitments: 0,
-      yetToPayCommitments: 0,
-      plannedCommitments: 0,
-      flexibleSpent: 0,
-      totalExpenditure: 0,
-      remainingIncome: 0,
-      actualSavingsContributed: 0,
-      plannedSavingsAllocation: 0,
-      unspentAvailableIncome: 0,
-      savingsRatePct: 0,
-      totalPlannedBudget: 0,
-      budgetUtilPct: 0,
-      categories: []
-    };
-  }
-
-  if (isPrev) {
-    const flexSpent = Object.values(prev.expensesByCategory || {}).reduce((s, v) => s + v, 0);
-    const totalExp = prev.paidCommitments + flexSpent;
-    const remInc = Math.max(0, prev.takeHome - totalExp - prev.savingsActual);
-    const totalBudget = ArthivaState.budgets.reduce((s, b) => s + b.limit, 0);
-    const cats = Object.entries(prev.expensesByCategory || {}).map(([name, amount]) => ({
-      name,
-      amount,
-      type: "flexible"
-    }));
-    return {
-      periodLabel: prev.periodLabel || "Previous Cycle: 1 Sep – 1 Oct 2026",
-      income: prev.takeHome,
-      paidCommitments: prev.paidCommitments,
-      yetToPayCommitments: 0,
-      plannedCommitments: prev.plannedCommitments,
-      flexibleSpent: flexSpent,
-      totalExpenditure: totalExp,
-      remainingIncome: remInc,
-      actualSavingsContributed: prev.savingsActual,
-      plannedSavingsAllocation: prev.savingsPlanned,
-      unspentAvailableIncome: remInc,
-      savingsRatePct: Math.round((prev.savingsActual / prev.takeHome) * 100),
-      totalPlannedBudget: totalBudget,
-      budgetUtilPct: totalBudget > 0 ? Math.round((flexSpent / totalBudget) * 100) : 0,
-      categories: cats
-    };
-  }
-
-  // Current Cycle
-  const income = ArthivaState.cycleConfig.takeHome || 50000;
-  const paidCommitments = fin.paidBillsThisCycle;
-  const yetToPayCommitments = fin.billsBeforePayday;
-  const plannedCommitments = paidCommitments + yetToPayCommitments;
-  const flexibleSpent = fin.discretionaryExpenses;
-  const totalExpenditure = paidCommitments + flexibleSpent;
-  const remainingIncome = income - totalExpenditure;
-
-  // Distinguish actual saved vs planned allocation vs unspent income
-  const actualSavingsContributed = fin.totalGoalsSavedThisCycle;
-  const plannedSavingsAllocation = fin.totalGoalsPlanned;
-  const unspentAvailableIncome = Math.max(0, income - plannedCommitments - flexibleSpent);
-  const effectiveSavings = Math.max(actualSavingsContributed, ArthivaState.goal.monthlyAllocation);
-  const savingsRatePct = income > 0 ? Math.round((effectiveSavings / income) * 100) : 0;
-
-  const totalPlannedBudget = ArthivaState.budgets.reduce((s, b) => s + (Number(b.limit) || 0), 0);
-  const budgetUtilPct = totalPlannedBudget > 0 ? Math.round((flexibleSpent / totalPlannedBudget) * 100) : 0;
-
-  // Category aggregation
-  const catMap = {};
-  ArthivaState.expenses.forEach(e => {
-    catMap[e.category] = (catMap[e.category] || 0) + Number(e.amount);
-  });
-
-  if (ArthivaState.insightsCategoryMode === "all") {
-    ArthivaState.commitments
-      .filter(c => c.status === "paid")
-      .forEach(c => {
-        catMap[c.category] = (catMap[c.category] || 0) + Number(c.amount);
-      });
-  }
-
-  const categories = Object.entries(catMap)
-    .map(([name, amount]) => ({ name, amount }))
-    .sort((a, b) => b.amount - a.amount);
-
-  return {
-    periodLabel: `Current Cycle: ${fin.cycleCtx.startStr} – ${fin.cycleCtx.endStr} 2026`,
-    income,
-    paidCommitments,
-    yetToPayCommitments,
-    plannedCommitments,
-    flexibleSpent,
-    totalExpenditure,
-    remainingIncome,
-    actualSavingsContributed,
-    plannedSavingsAllocation,
-    unspentAvailableIncome,
-    savingsRatePct,
-    totalPlannedBudget,
-    budgetUtilPct,
-    categories
-  };
-}
-
-function formatCompactAxisINR(amount) {
-  const abs = Math.abs(Math.round(Number(amount) || 0));
-  if (abs >= 100000) {
-    const l = (abs / 100000).toFixed(1);
-    return `₹${l.endsWith(".0") ? l.slice(0, -2) : l}L`;
-  }
-  if (abs >= 1000) {
-    const k = (abs / 1000).toFixed(1);
-    return `₹${k.endsWith(".0") ? k.slice(0, -2) : k}K`;
-  }
-  return `₹${abs}`;
-}
-
-function renderInsightsScreen(fin) {
-  const finObj = fin || calculateFinancials();
-  const data = getInsightsDataset(finObj);
-  const nextPayStr = finObj.cycleCtx.endStr;
-
-  const insEmptyCard = document.getElementById("insights-empty-state");
-  const insPopulatedContainer = document.getElementById("insights-populated-container");
-  const insRecSection = document.getElementById("ins-recommendations-section");
-
-  const totalEntries = (ArthivaState.expenses ? ArthivaState.expenses.length : 0) +
-                       (ArthivaState.commitments ? ArthivaState.commitments.filter(c => c.status === "paid").length : 0);
-  const isDemoOrPopulated = !ArthivaState.isEmptyState && totalEntries > 0;
-
-  // DUMMY STATE: When data is not there for a user, show the friendly dummy/locked preview until data arrives
-  if (!isDemoOrPopulated) {
-    if (insEmptyCard) {
-      insEmptyCard.style.display = "block";
-      insEmptyCard.innerHTML = EmptyState({
-        icon: "chart-bar",
-        title: "Your insights will appear here",
-        description: "Add your first entry and we'll start showing trends, patterns and highlights as your data grows.",
-        primaryLabel: "Add your first entry",
-        onPrimary: "switchScreen('home')",
-        secondaryLabel: "See what insights look like",
-        onSecondary: "previewSampleInsights()"
-      });
-    }
-    if (insPopulatedContainer) insPopulatedContainer.style.display = "none";
-    return;
-  }
-
-  // Once data arrives, UNLOCK the full insights dashboard
-  if (insEmptyCard) insEmptyCard.style.display = "none";
-  if (insPopulatedContainer) insPopulatedContainer.style.display = "block";
-  if (insRecSection) insRecSection.style.display = "block";
-
-  // 1 Headline sentence
-  const headlineEl = document.getElementById("ins-headline-sentence");
-  if (headlineEl) {
-    if (finObj.safeToSpend < 0) {
-      headlineEl.textContent = `Pacing alert: You are projected to be ${formatINR(Math.abs(finObj.safeToSpend))} short before your payday on ${finObj.cycleCtx.endStr}.`;
-    } else {
-      headlineEl.textContent = `You are on track: ${formatINR(finObj.safeToSpend)} is safe to spend across the next ${finObj.daysLeft} days to payday (${formatINR(finObj.dailyRate)}/day).`;
-    }
-  }
-
-  // 1. Update 6 Summary Cards
-  const incVal = document.getElementById("ins-income-val");
-  const incSub = document.getElementById("ins-income-sub");
-  const expVal = document.getElementById("ins-expenditure-val");
-  const expSub = document.getElementById("ins-expenditure-sub");
-  const remVal = document.getElementById("ins-remaining-val");
-  const remSub = document.getElementById("ins-remaining-sub");
-  const savVal = document.getElementById("ins-savings-val");
-  const savSub = document.getElementById("ins-savings-sub");
-  const comVal = document.getElementById("ins-commitments-val");
-  const comSub = document.getElementById("ins-commitments-sub");
-  const utilVal = document.getElementById("ins-budget-util-val");
-  const utilSub = document.getElementById("ins-budget-util-sub");
-
-  if (incVal) incVal.textContent = formatINR(data.income);
-  if (incSub) incSub.textContent = `Payday: ${ArthivaState.cycleConfig.paydayDay || 1}st · ${ArthivaState.cycleConfig.employerOrBank.split('/')[0].trim()}`;
-
-  if (expVal) expVal.textContent = formatINR(data.totalExpenditure);
-  if (expSub) expSub.textContent = `${formatINR(data.paidCommitments)} bills paid + ${formatINR(data.flexibleSpent)} flex`;
-
-  if (remVal) remVal.textContent = formatINR(data.remainingIncome);
-  if (remSub) remSub.textContent = `Safe to spend: ${formatINR(finObj.safeToSpend)}`;
-
-  if (savVal) savVal.textContent = `${formatINR(data.plannedSavingsAllocation)} (${data.savingsRatePct}%)`;
-  if (savSub) savSub.textContent = `Contributed: ${formatINR(data.actualSavingsContributed)} · Unspent: ${formatINR(data.unspentAvailableIncome)}`;
-
-  if (comVal) comVal.textContent = formatINR(data.plannedCommitments);
-  if (comSub) comSub.textContent = `${formatINR(data.paidCommitments)} paid · ${formatINR(data.yetToPayCommitments)} yet to pay`;
-
-  if (utilVal) utilVal.textContent = `${data.budgetUtilPct}%`;
-  if (utilSub) utilSub.textContent = `${formatINR(data.flexibleSpent)} of ${formatINR(data.totalPlannedBudget)} flex plan`;
-
-  // 2. CHART 1: Income vs. Expenditure (Simple Horizontal Bar Comparison)
-  const ieChart = document.getElementById("ins-income-exp-chart");
-  const c1Finding = document.getElementById("ins-chart1-finding");
-  const c1Headline = document.getElementById("ins-chart1-headline");
-  const spentBadge = document.getElementById("ins-spent-pct-badge");
-
-  const spentPct = data.income > 0 ? Math.min(100, Math.round((data.totalExpenditure / data.income) * 100)) : 0;
-  const yetToPayPct = data.income > 0 ? Math.min(100 - spentPct, Math.round((data.yetToPayCommitments / data.income) * 100)) : 0;
-  const savingsPct = data.income > 0 ? Math.min(100 - spentPct - yetToPayPct, Math.round((data.plannedSavingsAllocation / data.income) * 100)) : 0;
-
-  const prevTotalExp = ArthivaState.previousCycleData.paidCommitments +
-    Object.values(ArthivaState.previousCycleData.expensesByCategory || {}).reduce((s, v) => s + v, 0);
-  const prevSpentPct = Math.min(100, Math.round((prevTotalExp / (ArthivaState.previousCycleData.takeHome || 50000)) * 100));
-  const expDelta = data.totalExpenditure - prevTotalExp;
-  const expDeltaPct = prevTotalExp > 0 ? Math.round((expDelta / prevTotalExp) * 100) : 0;
-
-  if (c1Finding) {
-    c1Finding.textContent = `${spentPct}% of your take-home pay is spent so far, with ${formatCompactAxisINR(data.yetToPayCommitments)} due before ${nextPayStr}`;
-  }
-  if (c1Headline) {
-    c1Headline.textContent = `${formatINR(data.totalExpenditure)} spent`;
-  }
-  if (spentBadge) {
-    const isGood = expDelta <= 0;
-    spentBadge.textContent = `${expDelta > 0 ? '+' : ''}${expDeltaPct}% (${expDelta >= 0 ? '+' : '−'}${formatCompactAxisINR(Math.abs(expDelta))}) vs last cycle`;
-    spentBadge.className = `insight-headline-delta ${isGood ? 'good' : 'bad'}`;
-  }
-
-  if (ieChart) {
-    ieChart.innerHTML = `
-      <div style="margin-bottom: 12px;">
-        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px;">
-          <span>Current Cycle Outflow</span>
-          <span class="tabular-nums">${formatINR(data.totalExpenditure)} of ${formatCompactAxisINR(data.income)} (${spentPct}%)</span>
-        </div>
-        <div style="height:12px;border-radius:6px;background:var(--bg-subtle);display:flex;overflow:hidden;">
-          <div style="width:${spentPct}%;background:var(--primary);height:100%;" title="Spent: ${formatINR(data.totalExpenditure)}"></div>
-          <div style="width:${yetToPayPct}%;background:#F59E0B;height:100%;" title="Yet to Pay: ${formatINR(data.yetToPayCommitments)}"></div>
-          <div style="width:${savingsPct}%;background:#10B981;height:100%;" title="Savings Goal: ${formatINR(data.plannedSavingsAllocation)}"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--text-secondary);margin-top:6px;">
-          <span><strong style="color:var(--primary);">●</strong> Spent ${formatCompactAxisINR(data.totalExpenditure)}</span>
-          <span><strong style="color:#F59E0B;">●</strong> Yet to Pay ${formatCompactAxisINR(data.yetToPayCommitments)}</span>
-          <span><strong style="color:#10B981;">●</strong> Goal ${formatCompactAxisINR(data.plannedSavingsAllocation)}</span>
-        </div>
-      </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-bottom:4px;">
-          <span>Previous Cycle (Sep–Oct)</span>
-          <span class="tabular-nums">${formatINR(prevTotalExp)} of ${formatCompactAxisINR(ArthivaState.previousCycleData.takeHome || 50000)} (${prevSpentPct}%)</span>
-        </div>
-        <div style="height:10px;border-radius:6px;background:var(--bg-subtle);overflow:hidden;">
-          <div style="width:${prevSpentPct}%;background:#94A3B8;height:100%;"></div>
-        </div>
-      </div>
-      <div class="insight-chart-axis tabular-nums">
-        <span>₹0</span>
-        <span>${formatCompactAxisINR((data.income || 50000) * 0.25)}</span>
-        <span>${formatCompactAxisINR((data.income || 50000) * 0.5)}</span>
-        <span>${formatCompactAxisINR((data.income || 50000) * 0.75)}</span>
-        <span>${formatCompactAxisINR(data.income || 50000)}</span>
-      </div>
-    `;
-  }
-
-  // 3. CHART 2: Category Spending Comparison (Clean Horizontal Bars — NO Pie/Doughnut)
-  const catContainer = document.getElementById("ins-category-breakdown-container");
-  const drilldownEl = document.getElementById("ins-category-drilldown");
-  const c2Finding = document.getElementById("ins-chart2-finding");
-  const c2Headline = document.getElementById("ins-chart2-headline");
-  const c2Delta = document.getElementById("ins-chart2-delta");
-
-  const prevCats = ArthivaState.previousCycleData.expensesByCategory || {};
-  const topCat = data.categories[0] || { name: "Dining out and food ordering", amount: 0 };
-  const topCatPrev = prevCats[topCat.name] || 4100;
-  const topCatDiff = topCat.amount - topCatPrev;
-  const topCatPctDelta = topCatPrev > 0 ? Math.round((topCatDiff / topCatPrev) * 100) : 0;
-
-  if (c2Finding) {
-    const shortName = topCat.name.split(" and ")[0].toLowerCase();
-    if (topCatDiff > 0) {
-      c2Finding.textContent = `You spent ${Math.abs(topCatPctDelta)}% more on ${shortName} than last cycle`;
-    } else if (topCatDiff < 0) {
-      c2Finding.textContent = `You spent ${Math.abs(topCatPctDelta)}% less on ${shortName} than last cycle`;
-    } else {
-      c2Finding.textContent = `${topCat.name.split(" and ")[0]} is your largest category this cycle`;
-    }
-  }
-  if (c2Headline) {
-    c2Headline.textContent = `${formatINR(topCat.amount)} on ${topCat.name.split(" and ")[0]}`;
-  }
-  if (c2Delta) {
-    const isGood = topCatDiff <= 0;
-    c2Delta.textContent = `${topCatDiff >= 0 ? '+' : '−'}${formatINR(Math.abs(topCatDiff))} (${topCatDiff >= 0 ? '+' : ''}${topCatPctDelta}%) vs last cycle`;
-    c2Delta.className = `insight-headline-delta ${isGood ? 'good' : 'bad'}`;
-  }
-
-  if (catContainer) {
-    const totalCatSum = data.categories.reduce((s, c) => s + c.amount, 0);
-    const maxCatAmt = data.categories.length > 0 ? Math.max(...data.categories.map(c => c.amount), 1) : 1;
-
-    if (totalCatSum === 0 || data.categories.length === 0) {
-      catContainer.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:16px;">No category expenses recorded for this period yet.</div>`;
-    } else {
-      catContainer.innerHTML = `
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          ${data.categories.map((cat, idx) => {
-            const sharePct = Math.round((cat.amount / totalCatSum) * 100);
-            const widthPct = Math.max(6, Math.round((cat.amount / maxCatAmt) * 100));
-            const color = CHART_PALETTE[idx % CHART_PALETTE.length];
-            const isSelected = ArthivaState.selectedInsightCategory === cat.name;
-            return `
-              <div style="cursor:pointer;padding:6px 8px;border-radius:8px;background:${isSelected ? 'var(--bg-subtle)' : 'transparent'};" onclick="selectInsightCategoryDrilldown('${escapeHTML(cat.name)}')">
-                <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:4px;">
-                  <span style="font-weight:700;color:var(--text-primary);">${escapeHTML(cat.name.split(" and ")[0])}</span>
-                  <span class="tabular-nums" style="font-weight:700;">${formatINR(cat.amount)} <span style="font-size:11px;color:var(--text-muted);font-weight:500;">(${sharePct}%)</span></span>
-                </div>
-                <div style="height:9px;border-radius:99px;background:var(--bg-subtle);overflow:hidden;">
-                  <div style="width:${widthPct}%;height:100%;background:${color};border-radius:99px;"></div>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-        <div class="insight-chart-axis tabular-nums">
-          <span>₹0</span>
-          <span>${formatCompactAxisINR(maxCatAmt * 0.5)}</span>
-          <span>${formatCompactAxisINR(maxCatAmt)}</span>
-        </div>
-      `;
-    }
-  }
-
-  // Category drilldown drawer
-  if (drilldownEl) {
-    const selCat = ArthivaState.selectedInsightCategory;
-    if (selCat && !ArthivaState.isEmptyState) {
-      const txns = ArthivaState.expenses.filter(e => e.category === selCat);
-      const paidBills = ArthivaState.insightsCategoryMode === "all"
-        ? ArthivaState.commitments.filter(c => c.status === "paid" && c.category === selCat)
-        : [];
-      drilldownEl.style.display = "block";
-      drilldownEl.innerHTML = `
-        <div style="padding:10px;background:var(--bg-subtle);border-radius:10px;border:1px solid var(--border-subtle);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:12px;">${escapeHTML(selCat)} Transactions</strong>
-            <button type="button" class="section-link" style="font-size:11px;" onclick="selectInsightCategoryDrilldown('${escapeHTML(selCat)}')">Close ✕</button>
-          </div>
-          ${txns.length === 0 && paidBills.length === 0 ? `<div style="font-size:11.5px;color:var(--text-muted);">No individual transactions logged in current cycle.</div>` : ''}
-          ${paidBills.map(b => `
-            <div style="display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;border-bottom:1px dashed var(--border-subtle);">
-              <span>${escapeHTML(b.name)} <span class="chip-tag paid">Paid Commitment</span></span>
-              <strong class="tabular-nums">${formatINR(b.amount)}</strong>
-            </div>
-          `).join("")}
-          ${txns.map(t => `
-            <div style="display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;border-bottom:1px dashed var(--border-subtle);">
-              <span>${escapeHTML(t.merchant)} · <span style="color:var(--text-muted);">${formatDateDisplay(t.date)}</span></span>
-              <strong class="tabular-nums">${formatINR(t.amount)}</strong>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    } else {
-      drilldownEl.style.display = "none";
-    }
-  }
-
-  // 4. CHART 3: Planned Budget vs Actual Spending (Progress Bars for Limits)
-  const bvaList = document.getElementById("ins-budget-vs-actual-list");
-  const c3Finding = document.getElementById("ins-chart3-finding");
-  const c3Headline = document.getElementById("ins-chart3-headline");
-  const c3Delta = document.getElementById("ins-chart3-delta");
-
-  if (bvaList) {
-    const isPrev = ArthivaState.insightsPeriod === "previous";
-    let withinCount = 0;
-    let overCategories = [];
-
-    const rowsHTML = ArthivaState.budgets.map(b => {
-      const actual = isPrev
-        ? (ArthivaState.previousCycleData.expensesByCategory[b.category] || 0)
-        : ArthivaState.expenses
-            .filter(e => e.category.toLowerCase() === b.category.toLowerCase())
-            .reduce((s, e) => s + Number(e.amount), 0);
-      const limit = Number(b.limit) || 5000;
-      const rem = limit - actual;
-      const pct = Math.round((actual / limit) * 100);
-      const barPct = Math.min(100, pct);
-      const isOver = actual > limit;
-      const isApproaching = !isOver && pct >= 80;
-      if (isOver) overCategories.push({ name: b.category.split(" and ")[0], overBy: actual - limit });
-      else withinCount++;
-
-      const statusText = isOver ? "Over Budget" : (isApproaching ? "Approaching Limit" : "Within Budget");
-      const statusClass = isOver ? "over" : (isApproaching ? "approaching" : "within");
-      const fillColor = isOver ? "var(--state-risk)" : (isApproaching ? "#F59E0B" : "var(--primary)");
-
-      return `
-        <div style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border-subtle);">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:4px;">
-            <span style="font-weight:700;">${escapeHTML(b.category.split(' and ')[0])}</span>
-            <span class="status-pill ${statusClass}">${statusText} (${pct}%)</span>
-          </div>
-          <div style="height:8px;border-radius:99px;background:var(--bg-subtle);overflow:hidden;margin:5px 0;">
-            <div style="width:${barPct}%;height:100%;background:${fillColor};border-radius:99px;"></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);" class="tabular-nums">
-            <span>Spent: <strong>${formatINR(actual)}</strong> of ${formatCompactAxisINR(limit)}</span>
-            <span>${rem >= 0 ? formatINR(rem) + ' left' : 'Over by ' + formatINR(Math.abs(rem))}</span>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    bvaList.innerHTML = rowsHTML + `
-      <div class="insight-chart-axis tabular-nums">
-        <span>0% of limit</span>
-        <span>50%</span>
-        <span>100% Budget Cap (${formatCompactAxisINR(data.totalPlannedBudget)})</span>
-      </div>
-    `;
-
-    const netBuffer = data.totalPlannedBudget - data.flexibleSpent;
-    if (c3Finding) {
-      if (overCategories.length > 0) {
-        c3Finding.textContent = `${withinCount} of ${ArthivaState.budgets.length} categories are within budget; ${overCategories[0].name} is ${formatINR(overCategories[0].overBy)} over`;
-      } else {
-        c3Finding.textContent = `All ${ArthivaState.budgets.length} flexible spending categories are within their monthly limits`;
-      }
-    }
-    if (c3Headline) {
-      c3Headline.textContent = `${formatINR(data.flexibleSpent)} of ${formatCompactAxisINR(data.totalPlannedBudget)}`;
-    }
-    if (c3Delta) {
-      c3Delta.textContent = netBuffer >= 0 ? `${formatINR(netBuffer)} budget buffer left` : `Exceeded total plan by ${formatINR(Math.abs(netBuffer))}`;
-      c3Delta.className = `insight-headline-delta ${netBuffer >= 0 ? 'good' : 'bad'}`;
-    }
-  }
-
-  // 5. CHART 4: Savings Goals Progress (Progress Bars for Goals)
-  const goalsListEl = document.getElementById("ins-goals-progress-list");
-  const c4Finding = document.getElementById("ins-chart4-finding");
-  const c4Headline = document.getElementById("ins-chart4-headline");
-  const c4Delta = document.getElementById("ins-chart4-delta");
-
-  if (goalsListEl) {
-    const goals = ArthivaState.goals && ArthivaState.goals.length > 0 ? ArthivaState.goals : [ArthivaState.goal];
-    const totalTarget = goals.reduce((s, g) => s + (Number(g.targetAmount) || 0), 0);
-    const totalSaved = goals.reduce((s, g) => s + (Number(g.currentSaved) || 0), 0);
-    const totalPlanned = goals.reduce((s, g) => s + (Number(g.monthlyAllocation) || 0), 0);
-    const overallPct = totalTarget > 0 ? Math.round((totalSaved / totalTarget) * 100) : 0;
-
-    if (c4Finding) {
-      c4Finding.textContent = `You have funded ${overallPct}% of your combined ${formatCompactAxisINR(totalTarget)} savings target`;
-    }
-    if (c4Headline) {
-      c4Headline.textContent = `${formatINR(totalSaved)} saved`;
-    }
-    if (c4Delta) {
-      c4Delta.textContent = `+${formatINR(totalPlanned)}/cycle planned`;
-      c4Delta.className = "insight-headline-delta good";
-    }
-
-    goalsListEl.innerHTML = goals.map(g => {
-      const pct = Math.min(100, Math.round((g.currentSaved / g.targetAmount) * 100));
-      const proj = calculateGoalProjection(g.targetAmount, g.currentSaved, g.monthlyAllocation, g.targetDate);
-      return `
-        <div style="padding:12px;background:var(--bg-subtle);border-radius:12px;border:1px solid var(--border-subtle);margin-bottom:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="font-size:13px;">${escapeHTML(g.title)}</strong>
-            <span class="status-pill ${proj.statusClass}">${proj.statusLabel} (${pct}%)</span>
-          </div>
-          <div style="height:8px;border-radius:99px;background:var(--bg-surface);overflow:hidden;margin:6px 0;">
-            <div style="width:${pct}%;height:100%;background:linear-gradient(90deg, #F59E0B 0%, #D97706 100%);border-radius:99px;"></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);" class="tabular-nums">
-            <span>Saved: <strong>${formatINR(g.currentSaved)}</strong> of ${formatCompactAxisINR(g.targetAmount)}</span>
-            <span>Target: ${proj.plannedMonthStr}</span>
-          </div>
-        </div>
-      `;
-    }).join("") + `
-      <div class="insight-chart-axis tabular-nums">
-        <span>₹0</span>
-        <span>${formatCompactAxisINR(totalTarget * 0.5)}</span>
-        <span>${formatCompactAxisINR(totalTarget)} Goal Target</span>
-      </div>
-    `;
-  }
-
-  // 6. CHART 5: Spending Trend Over Time (Clean 4-Cycle Line Chart)
-  const trendsListEl = document.getElementById("ins-spending-trends-list");
-  const c5Finding = document.getElementById("ins-chart5-finding");
-  const c5Headline = document.getElementById("ins-chart5-headline");
-  const c5Delta = document.getElementById("ins-chart5-delta");
-
-  if (trendsListEl) {
-    const prevFlex = Object.values(prevCats).reduce((s, v) => s + v, 0) || 14250;
-    const curFlex = data.flexibleSpent || 14400;
-    const series = [
-      { cycle: "Jul", amount: 13200 },
-      { cycle: "Aug", amount: 15100 },
-      { cycle: "Sep", amount: prevFlex },
-      { cycle: "Oct", amount: curFlex }
-    ];
-    const avg4 = Math.round(series.reduce((s, p) => s + p.amount, 0) / series.length);
-    const vsPrevDiff = curFlex - prevFlex;
-    const vsPrevPct = prevFlex > 0 ? Math.round((vsPrevDiff / prevFlex) * 100) : 0;
-
-    if (c5Finding) {
-      if (vsPrevDiff > 0) {
-        c5Finding.textContent = `Flexible spending is ${Math.abs(vsPrevPct)}% higher than last month (${formatCompactAxisINR(avg4)} 4-cycle avg)`;
-      } else {
-        c5Finding.textContent = `Flexible spending is ${Math.abs(vsPrevPct)}% lower than last month (${formatCompactAxisINR(avg4)} 4-cycle avg)`;
-      }
-    }
-    if (c5Headline) {
-      c5Headline.textContent = `${formatINR(curFlex)} this cycle`;
-    }
-    if (c5Delta) {
-      const isGood = vsPrevDiff <= 0;
-      c5Delta.textContent = `${vsPrevDiff >= 0 ? '+' : '−'}${formatINR(Math.abs(vsPrevDiff))} (${vsPrevDiff >= 0 ? '+' : ''}${vsPrevPct}%) vs Sep`;
-      c5Delta.className = `insight-headline-delta ${isGood ? 'good' : 'bad'}`;
-    }
-
-    // Build simple SVG Line Chart with direct data labels and ₹K axis labels
-    const maxY = 20000;
-    const minY = 10000;
-    const xCoords = [45, 125, 205, 285];
-    const yCoords = series.map(pt => {
-      const norm = Math.max(0, Math.min(1, (pt.amount - minY) / (maxY - minY)));
-      return Math.round(105 - norm * 75);
-    });
-    const pointsAttr = xCoords.map((x, i) => `${x},${yCoords[i]}`).join(" ");
-
-    trendsListEl.innerHTML = `
-      <div style="padding: 6px 0;">
-        <svg viewBox="0 0 330 135" width="100%" height="140" style="overflow:visible;">
-          <!-- Horizontal Y-Axis Gridlines & Indian ₹ Labels -->
-          <line x1="32" y1="30" x2="310" y2="30" stroke="var(--border-subtle)" stroke-dasharray="3,3" stroke-width="1"/>
-          <text x="0" y="34" font-size="9.5" fill="var(--text-muted)">₹20K</text>
-
-          <line x1="32" y1="67" x2="310" y2="67" stroke="var(--border-subtle)" stroke-dasharray="3,3" stroke-width="1"/>
-          <text x="0" y="71" font-size="9.5" fill="var(--text-muted)">₹15K</text>
-
-          <line x1="32" y1="105" x2="310" y2="105" stroke="var(--border-subtle)" stroke-width="1"/>
-          <text x="0" y="109" font-size="9.5" fill="var(--text-muted)">₹10K</text>
-
-          <!-- Line Path -->
-          <polyline fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${pointsAttr}"/>
-
-          <!-- Data Points & Direct Value Labels -->
-          ${series.map((pt, i) => `
-            <circle cx="${xCoords[i]}" cy="${yCoords[i]}" r="4.5" fill="var(--bg-surface)" stroke="var(--primary)" stroke-width="2.5"/>
-            <text x="${xCoords[i]}" y="${yCoords[i] - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">${formatCompactAxisINR(pt.amount)}</text>
-            <text x="${xCoords[i]}" y="124" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-secondary)">${pt.cycle}</text>
-          `).join("")}
-        </svg>
-      </div>
-    `;
-  }
-
-  // 7. Personalized Recommendations (4.3: Proper Grid, Equal Card Heights, Aligned Edges)
-  const recListEl = document.getElementById("ins-recommendations-list");
-  if (recListEl) {
-    const recs = [];
-    const diningActual = ArthivaState.expenses
-      .filter(e => e.category.toLowerCase().includes("dining"))
-      .reduce((s, e) => s + Number(e.amount), 0);
-    const diningBudget = (ArthivaState.budgets.find(b => b.category.toLowerCase().includes("dining")) || { limit: 5000 }).limit;
-
-    if (diningActual > diningBudget) {
-      recs.push({
-        icon: "🍽️",
-        title: `Dining out exceeded budget by ${formatINR(diningActual - diningBudget)}`,
-        body: `You spent ${formatINR(diningActual)} vs your ${formatINR(diningBudget)} plan (${Math.round((diningActual / diningBudget) * 100)}%). Pausing food delivery for 4 days keeps your safe-to-spend buffer intact.`
-      });
-    }
-
-    const totalCommitmentsRatio = data.income > 0 ? Math.round((data.plannedCommitments / data.income) * 100) : 0;
-    recs.push({
-      icon: "🛡️",
-      title: `Fixed commitments take ${totalCommitmentsRatio}% of pay`,
-      body: `${formatINR(data.plannedCommitments)} of your ${formatINR(data.income)} income is committed to Rent, EMIs, SIPs, and Insurance (${formatINR(data.yetToPayCommitments)} due before ${nextPayStr}).`
-    });
-
-    const primaryGoal = (ArthivaState.goals && ArthivaState.goals[0]) || ArthivaState.goal;
-    const gProj = calculateGoalProjection(primaryGoal.targetAmount, primaryGoal.currentSaved, primaryGoal.monthlyAllocation, primaryGoal.targetDate);
-    recs.push({
-      icon: "🎯",
-      title: `${primaryGoal.title}: ${gProj.statusLabel}`,
-      body: `Recommended contribution is ${formatINR(gProj.recommendedPerCycle)}/cycle over ${gProj.cyclesRemaining} cycles to reach ${formatINR(primaryGoal.targetAmount)} by ${gProj.plannedMonthStr}.`
-    });
-
-    recListEl.innerHTML = recs.map(r => `
-      <div class="recommendation-card">
-        <div>
-          <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">${r.icon} ${escapeHTML(r.title)}</div>
-          <div style="font-size:12px;color:var(--text-secondary);line-height:1.45;">${escapeHTML(r.body)}</div>
-        </div>
-      </div>
-    `).join("");
-  }
-}
-
-/**
- * 4.2 "More insights" Detail View Drawer (Opens deeper insights for that chart only)
- */
-function openMoreInsightsSheet(chartKey) {
-  const fin = calculateFinancials();
-  const data = getInsightsDataset(fin);
-  const titleEl = document.getElementById("more-insights-title");
-  const subEl = document.getElementById("more-insights-subtitle");
-  const bodyEl = document.getElementById("more-insights-body");
-  if (!bodyEl) return;
-
-  const prevCats = ArthivaState.previousCycleData.expensesByCategory || {};
-  const nextPayStr = fin.cycleCtx.endStr;
-
-  if (chartKey === "outflow") {
-    if (titleEl) titleEl.textContent = "Income & Outflow Breakdown";
-    if (subEl) subEl.textContent = `Comparison with Sep–Oct cycle · Before ${nextPayStr}`;
-    const prevTotalExp = ArthivaState.previousCycleData.paidCommitments + Object.values(prevCats).reduce((s, v) => s + v, 0);
-    bodyEl.innerHTML = `
-      <div class="card" style="margin:0 0 12px 0;padding:12px;background:var(--bg-subtle);">
-        <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Breakdown of ₹50,000 Take-Home</div>
-        <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--border-subtle);">
-          <span>Paid Commitments (Rent, Cook, SIP)</span>
-          <strong class="tabular-nums">${formatINR(data.paidCommitments)} (53%)</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--border-subtle);">
-          <span>Flexible Spending Logged</span>
-          <strong class="tabular-nums">${formatINR(data.flexibleSpent)} (29%)</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--border-subtle);">
-          <span>Yet to Pay (Before ${nextPayStr})</span>
-          <strong class="tabular-nums" style="color:var(--state-risk);">${formatINR(data.yetToPayCommitments)} (24%)</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;">
-          <span>Previous Cycle Total Outflow</span>
-          <strong class="tabular-nums">${formatINR(prevTotalExp)}</strong>
-        </div>
-      </div>
-      <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Top Contributing Commitments</div>
-      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;line-height:1.5;">
-        1. <strong>House Rent (Indiranagar)</strong> — ₹20,000 (Paid 2 Oct)<br>
-        2. <strong>Health & Life Insurance Renewal</strong> — ₹7,000 (Due 28 Oct)<br>
-        3. <strong>Phone EMI (OnePlus)</strong> — ₹4,000 (Due 22 Oct)
-      </div>
-      <div style="padding:10px 12px;background:var(--primary-light);border-radius:10px;border-left:3px solid var(--primary);font-size:12px;color:var(--text-primary);">
-        <strong>Suggested Actions:</strong><br>
-        • Keep daily discretionary spend below <strong>${formatINR(fin.dailyRate)}/day</strong> until ${nextPayStr}.<br>
-        • Review the ₹7,000 insurance renewal grace period option if you want an extra ₹2,400 buffer.
-      </div>
-    `;
-  } else if (chartKey === "categories") {
-    if (titleEl) titleEl.textContent = "Category & Merchant Insights";
-    if (subEl) subEl.textContent = "Top merchants & month-over-month shifts";
-    const topMerchants = [...ArthivaState.expenses].sort((a, b) => b.amount - a.amount).slice(0, 4);
-    bodyEl.innerHTML = `
-      <div class="card" style="margin:0 0 12px 0;padding:12px;background:var(--bg-subtle);">
-        <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Top Contributing Merchants</div>
-        ${topMerchants.map(m => `
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--border-subtle);">
-            <span><strong>${escapeHTML(m.merchant)}</strong> · <small style="color:var(--text-muted);">${escapeHTML(m.category.split(' and ')[0])}</small></span>
-            <strong class="tabular-nums">${formatINR(m.amount)}</strong>
-          </div>
-        `).join("")}
-      </div>
-      <div style="padding:10px 12px;background:var(--primary-light);border-radius:10px;border-left:3px solid var(--primary);font-size:12px;color:var(--text-primary);">
-        <strong>Suggested Actions:</strong><br>
-        • Dining out (Toit Brewpub ₹3,200 + Swiggy ₹2,600) drove a +41% spike vs last month.<br>
-        • Shift ₹800 from your unspent Shopping or Groceries allowance to cover the Dining overrun.
-      </div>
-    `;
-  } else if (chartKey === "budgets") {
-    if (titleEl) titleEl.textContent = "Budget Limit Utilization";
-    if (subEl) subEl.textContent = "Category caps vs actual flexible spending";
-    bodyEl.innerHTML = `
-      <div class="card" style="margin:0 0 12px 0;padding:12px;background:var(--bg-subtle);">
-        <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Cycle-over-Cycle Budget Variance</div>
-        ${ArthivaState.budgets.map(b => {
-          const cur = ArthivaState.expenses.filter(e => e.category.toLowerCase() === b.category.toLowerCase()).reduce((s, e) => s + Number(e.amount), 0);
-          const prev = prevCats[b.category] || 0;
-          return `
-            <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--border-subtle);">
-              <span><strong>${escapeHTML(b.category.split(' and ')[0])}</strong> (Cap ${formatCompactAxisINR(b.limit)})</span>
-              <span class="tabular-nums">Sep: ${formatINR(prev)} → Oct: <strong>${formatINR(cur)}</strong></span>
-            </div>
-          `;
-        }).join("")}
-      </div>
-      <div style="padding:10px 12px;background:var(--primary-light);border-radius:10px;border-left:3px solid var(--primary);font-size:12px;color:var(--text-primary);">
-        <strong>Suggested Actions:</strong><br>
-        • Groceries still has ₹1,800 remaining before ${nextPayStr}.<br>
-        • Cap weekend dining orders to ₹500 to finish the pay cycle with a ₹4,600 net flexible surplus.
-      </div>
-    `;
-  } else if (chartKey === "goals") {
-    if (titleEl) titleEl.textContent = "Savings Goals Deep-Dive";
-    if (subEl) subEl.textContent = "Completion timeline & contribution breakdown";
-    const goals = ArthivaState.goals && ArthivaState.goals.length > 0 ? ArthivaState.goals : [ArthivaState.goal];
-    bodyEl.innerHTML = `
-      <div class="card" style="margin:0 0 12px 0;padding:12px;background:var(--bg-subtle);">
-        ${goals.map(g => {
-          const proj = calculateGoalProjection(g.targetAmount, g.currentSaved, g.monthlyAllocation, g.targetDate);
-          return `
-            <div style="padding:6px 0;border-bottom:1px dashed var(--border-subtle);font-size:12px;">
-              <div style="font-weight:700;color:var(--text-primary);">${escapeHTML(g.title)}</div>
-              <div style="color:var(--text-secondary);">Saved: ${formatINR(g.currentSaved)} / ${formatINR(g.targetAmount)} · ${proj.cyclesRemaining} cycles to ${proj.plannedMonthStr}</div>
-              <div style="color:var(--primary);font-weight:600;">Recommended: ${formatINR(proj.recommendedPerCycle)}/cycle</div>
-            </div>
-          `;
-        }).join("")}
-      </div>
-      <div style="padding:10px 12px;background:var(--primary-light);border-radius:10px;border-left:3px solid var(--primary);font-size:12px;color:var(--text-primary);">
-        <strong>Suggested Actions:</strong><br>
-        • Automate your ₹5,000 Goa Trip transfer on payday (${nextPayStr}) so it is ring-fenced immediately.<br>
-        • Emergency Medical Buffer is 70% funded and on track for June 2027.
-      </div>
-    `;
-  } else {
-    if (titleEl) titleEl.textContent = "4-Cycle Spending Trend Analysis";
-    if (subEl) subEl.textContent = "Category drivers across Jul – Oct 2026";
-    bodyEl.innerHTML = `
-      <div class="card" style="margin:0 0 12px 0;padding:12px;background:var(--bg-subtle);">
-        <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Category Change vs Previous Cycle</div>
-        ${ArthivaState.budgets.map(b => {
-          const cur = ArthivaState.expenses.filter(e => e.category.toLowerCase() === b.category.toLowerCase()).reduce((s, e) => s + Number(e.amount), 0);
-          const prev = prevCats[b.category] || 0;
-          const diff = cur - prev;
-          const pct = prev > 0 ? Math.round((diff / prev) * 100) : 0;
-          return `
-            <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--border-subtle);">
-              <span><strong>${escapeHTML(b.category.split(' and ')[0])}</strong></span>
-              <span class="tabular-nums" style="color:${diff > 0 ? 'var(--state-risk)' : 'var(--state-safe)'};font-weight:700;">
-                ${diff >= 0 ? '+' : '−'}${formatINR(Math.abs(diff))} (${diff >= 0 ? '+' : ''}${pct}%)
-              </span>
-            </div>
-          `;
-        }).join("")}
-      </div>
-      <div style="padding:10px 12px;background:var(--primary-light);border-radius:10px;border-left:3px solid var(--primary);font-size:12px;color:var(--text-primary);">
-        <strong>Suggested Actions:</strong><br>
-        • You reduced Groceries (−₹400), Transport (−₹300), and Shopping (−₹700) vs September.<br>
-        • Keeping Dining under ₹5,000 next cycle will lower total flexible spend by ~11%.
-      </div>
-    `;
-  }
-
-  openBottomSheet("more-insights-sheet");
-}
-
 /**
  * Profile Screen Rendering (Expanded Profile Details, Illustrated Avatar, Security & Auto-Tracking)
  */
@@ -2875,7 +1937,6 @@ function renderProfileScreen() {
   const profileAvatar = document.getElementById("profile-avatar-display");
   const profileIncome = document.getElementById("profile-takehome-val");
   const profilePayday = document.getElementById("profile-payday-val");
-  const profileTier = document.getElementById("profile-membership-tier-badge");
 
   const user = ArthivaState.auth.user;
   if (profileName) profileName.textContent = user.name || "Add your name";
@@ -2906,7 +1967,6 @@ function renderProfileScreen() {
     else if (pday === 3 || pday === 23) suffix = "rd";
     profilePayday.textContent = `${pday}${suffix} of every month`;
   }
-  if (profileTier) profileTier.textContent = `${ArthivaState.membership.tier} Member`;
 
   // Item 10.6: Export buttons disabled with "Nothing to export yet" when empty
   const btnExportPdf = document.getElementById("btn-export-pdf");
@@ -6029,9 +5089,31 @@ function buildMultiPageVectorPDF(fin, data, user) {
   return pdf;
 }
 
+function buildPdfExportSummary(fin) {
+  const income = ArthivaState.isEmptyState ? 0 : (Number(ArthivaState.cycleConfig.takeHome) || 0);
+  const paidCommitments = ArthivaState.isEmptyState ? 0 : (fin.paidBillsThisCycle || 0);
+  const flexibleSpent = ArthivaState.isEmptyState ? 0 : (fin.discretionaryExpenses || 0);
+  const totalExpenditure = paidCommitments + flexibleSpent;
+  const plannedSavingsAllocation = ArthivaState.isEmptyState ? 0 : (fin.totalGoalsPlanned || 0);
+  const actualSavingsContributed = ArthivaState.isEmptyState ? 0 : (fin.totalGoalsSavedThisCycle || 0);
+  const goalMonthly = (ArthivaState.goal && Number(ArthivaState.goal.monthlyAllocation)) || 0;
+  const effectiveSavings = ArthivaState.isEmptyState ? 0 : Math.max(actualSavingsContributed, goalMonthly);
+  const savingsRatePct = income > 0 ? Math.round((effectiveSavings / income) * 100) : 0;
+  const year = fin.cycleCtx && fin.cycleCtx.refDate ? fin.cycleCtx.refDate.getFullYear() : new Date().getFullYear();
+  return {
+    periodLabel: ArthivaState.isEmptyState
+      ? "No Active Data (Empty State)"
+      : `Current Cycle: ${fin.cycleCtx.startStr} - ${fin.cycleCtx.endStr} ${year}`,
+    income,
+    totalExpenditure,
+    plannedSavingsAllocation,
+    savingsRatePct
+  };
+}
+
 function triggerBinaryPdfDownloadOnly() {
   const fin = calculateFinancials();
-  const data = getInsightsDataset(fin);
+  const data = buildPdfExportSummary(fin);
   const user = ArthivaState.auth.user;
   const period = getExportPeriodDates(fin);
 
@@ -6471,111 +5553,6 @@ function toggleBiometricSetting(type, checked) {
     showToast(`Face unlock ${checked ? 'enabled' : 'disabled'}.`);
   }
   renderApp();
-}
-
-// --------------------------------------------------------------------------
-// 15. Subscription Plans & FAQ Accordion (Sections 6 & 8)
-// --------------------------------------------------------------------------
-
-function renderSubscriptionScreen() {
-  const cycle = ArthivaState.membership.billingCycle || "yearly";
-  const mBtn = document.getElementById("sub-cycle-monthly");
-  const yBtn = document.getElementById("sub-cycle-annual") || document.getElementById("sub-cycle-yearly");
-  const proPrice = document.getElementById("pro-tier-price-text") || document.getElementById("sub-pro-price-display");
-  const proNote = document.getElementById("pro-tier-sub-text") || document.getElementById("sub-pro-billing-note");
-  const famPrice = document.getElementById("family-tier-price-text") || document.getElementById("sub-family-price-display");
-  const famNote = document.getElementById("family-tier-sub-text") || document.getElementById("sub-family-billing-note");
-
-  if (mBtn) mBtn.classList.toggle("active", cycle === "monthly");
-  if (yBtn) yBtn.classList.toggle("active", cycle !== "monthly");
-
-  if (cycle === "monthly") {
-    if (proPrice) proPrice.innerHTML = `₹149 <span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">/ month</span>`;
-    if (proNote) proNote.textContent = "Billed monthly · Cancel anytime";
-    if (famPrice) famPrice.innerHTML = `₹249 <span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">/ month</span>`;
-    if (famNote) famNote.textContent = "Billed monthly · Up to 4 family members";
-  } else {
-    if (proPrice) proPrice.innerHTML = `₹999 <span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">/ year (₹83/mo)</span>`;
-    if (proNote) proNote.textContent = "Save 44% vs ₹149/month · Billed annually";
-    if (famPrice) famPrice.innerHTML = `₹1,799 <span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">/ year (₹150/mo)</span>`;
-    if (famNote) famNote.textContent = "Save 40% vs ₹249/month · Up to 4 family members";
-  }
-
-  const tier = ArthivaState.membership.tier || "Arthiva Basic";
-  const bBtn = document.getElementById("btn-select-basic");
-  const pBtn = document.getElementById("btn-select-pro");
-  const fBtn = document.getElementById("btn-select-family");
-
-  if (bBtn) bBtn.textContent = tier === "Arthiva Basic" ? "Current Active Plan" : "Switch to Basic (Free)";
-  if (pBtn) pBtn.textContent = tier === "Arthiva Pro" ? "✓ Active Plan (Arthiva Pro)" : "Upgrade to Arthiva Pro";
-  if (fBtn) fBtn.textContent = tier === "Arthiva Family" ? "✓ Active Plan (Arthiva Family)" : "Choose Arthiva Family";
-}
-
-function setSubscriptionBillingCycle(cycle) {
-  ArthivaState.membership.billingCycle = cycle === "monthly" ? "monthly" : "yearly";
-  renderSubscriptionScreen();
-}
-
-function selectSubscriptionTier(tierName) {
-  ArthivaState.membership.tier = tierName;
-  renderApp();
-  showToast(`Membership updated to ${tierName}!`);
-}
-
-function renderFAQList(searchQuery) {
-  const listEl = document.getElementById("faq-accordion-list");
-  if (!listEl) return;
-
-  const q = (searchQuery !== undefined ? searchQuery : (document.getElementById("faq-search-input") ? document.getElementById("faq-search-input").value : "")).trim().toLowerCase();
-
-  const filtered = FAQ_ITEMS.filter(item =>
-    !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)
-  );
-
-  if (filtered.length === 0) {
-    listEl.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:12.5px;">No FAQ topics matched "${escapeHTML(q)}".</div>`;
-    return;
-  }
-
-  // 6.1 & 6.2: All items collapsed by default, aligned in a single list with rotating right chevron
-  listEl.innerHTML = filtered.map((item, idx) => `
-    <div class="faq-item" id="faq-item-${idx}" ${item.id ? `data-faq-id="${escapeHTML(item.id)}"` : ''}>
-      <button type="button" class="faq-question-btn" aria-expanded="false" onclick="toggleFaqItem(${idx})">
-        <span>${escapeHTML(item.q)}</span>
-        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </button>
-      <div class="faq-answer-body">${escapeHTML(item.a).replace(/\n/g, '<br>')}</div>
-    </div>
-  `).join("");
-}
-
-function toggleFaqItem(idx) {
-  const el = document.getElementById(`faq-item-${idx}`);
-  if (!el) return;
-  const isOpen = el.classList.toggle("open");
-  const btn = el.querySelector(".faq-question-btn");
-  if (btn) btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-}
-
-function openUnprotectPdfFaq() {
-  closeAllSheets();
-  const searchInput = document.getElementById("faq-search-input");
-  if (searchInput) searchInput.value = "";
-  switchScreen("faq");
-  renderFAQList("");
-
-  setTimeout(() => {
-    const targetEl = document.querySelector('[data-faq-id="faq-unprotect-pdf"]') ||
-      Array.from(document.querySelectorAll(".faq-item")).find(el => el.textContent.toLowerCase().includes("unprotect my bank statement pdf"));
-    if (targetEl) {
-      targetEl.classList.add("open");
-      const btn = targetEl.querySelector(".faq-question-btn");
-      if (btn) btn.setAttribute("aria-expanded", "true");
-      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }, 60);
 }
 
 // --------------------------------------------------------------------------
@@ -7232,12 +6209,7 @@ function showProtectedPdfRejectionMessage(statusEl) {
   statusEl.style.color = "#991B1B";
   statusEl.style.border = "1px solid #FCA5A5";
   statusEl.innerHTML = `
-    <div>This statement is password-protected. Please remove the password and upload it again.</div>
-    <div style="margin-top: 6px;">
-      <button type="button" class="section-link" style="color: #991B1B; font-size: 12px; font-weight: 700; padding: 0; text-decoration: underline;" onclick="openUnprotectPdfFaq()">
-        How to unprotect your bank statement PDF
-      </button>
-    </div>
+    <div>This statement is password-protected. Open it with your bank password, print/export as an unprotected PDF, and upload it again.</div>
   `;
 }
 
@@ -8940,6 +7912,10 @@ function onOnboardingBalanceInput() {}
 // --------------------------------------------------------------------------
 
 function switchScreen(screenId) {
+  const blockedRoutes = ["insights", "faq", "subscription"];
+  if (blockedRoutes.includes(screenId) || !document.getElementById(`screen-${screenId}`)) {
+    screenId = "home";
+  }
   ArthivaState.currentScreen = screenId;
 
   const isAuthOrLock = (screenId === "auth" || screenId === "applock" || screenId === "onboarding");
@@ -9118,17 +8094,6 @@ function setDeviceZoom(zoomLevel) {
   document.querySelectorAll(".zoom-btn").forEach(b => {
     b.classList.toggle("active", parseFloat(b.getAttribute("data-zoom")) === zoomLevel);
   });
-}
-
-function previewSampleInsights() {
-  ArthivaState.isEmptyState = false;
-  const btn = document.getElementById("empty-state-toggle-btn");
-  if (btn) {
-    btn.classList.remove("active");
-    btn.textContent = "Sample Data: Rashika";
-  }
-  renderApp();
-  showToast("Showing sample insights preview (Sample Data active)", "info");
 }
 
 function toggleEmptyState() {

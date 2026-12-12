@@ -688,145 +688,7 @@
 
 
 
-            <!-- ==========================================================
-                 SCREEN 4: VISUAL, DATA-DRIVEN INSIGHTS DASHBOARD (REQ 4, 5 & 10.1)
-                 ========================================================== -->
-            <div id="screen-insights" class="app-screen">
-              <div class="app-header">
-                <div class="app-title-area">
-                  <div class="header-title-text">
-                    <h2>Financial Insights</h2>
-                    <p>Unified pay-cycle analytics &amp; recap</p>
-                  </div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 6px;">
-                  <button type="button" class="icon-btn" onclick="toggleInsightsMenu()" title="Period &amp; Export Options" aria-label="Insights options">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
-                  </button>
-                </div>
-              </div>
 
-              <!-- Top-Right Dropdown Menu for Period & Export (Item 5 Rework) -->
-              <div id="insights-top-menu" style="display: none; margin: 0 16px 12px 16px; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
-                <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Reporting Period</div>
-                <select id="insights-period-select" class="form-input" style="font-size: 12.5px; height: 36px; margin-bottom: 10px;" onchange="onInsightsPeriodChange(this.value)">
-                  <option value="current" selected>Current Cycle (Oct – Nov 2026)</option>
-                  <option value="previous">Previous Cycle (Sep – Oct 2026)</option>
-                </select>
-                <button id="ins-header-pdf-btn" class="btn-primary" style="height: 36px; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="exportDataPDF(this)">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                  <span>Export PDF Recap</span>
-                </button>
-              </div>
-
-              <!-- 1. DUMMY EMPTY STATE (When user has no data yet) -->
-              <div id="insights-empty-state" style="display: none; margin: 16px 16px 20px 16px;"></div>
-
-              <div id="insights-populated-container">
-                <!-- 1 Headline Sentence (Item 5 Rework) -->
-                <div class="card" style="padding: 14px 16px; margin: 0 16px 14px 16px; background: var(--lavender-light); border: 1.5px solid var(--lavender-border);">
-                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                    <span style="font-size: 16px;">💡</span>
-                    <span style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase;">Cycle Summary</span>
-                  </div>
-                  <div id="ins-headline-sentence" style="font-size: 13.5px; font-weight: 700; color: var(--text-primary); line-height: 1.45;">
-                    You are on track: ₹15,000 is safe to spend across the next 12 days to payday.
-                  </div>
-                </div>
-
-                <!-- Top 3 Insight Cards (Item 5 Rework) -->
-                <div style="padding: 0 16px;">
-                  <!-- Card 1: Outflow vs Income -->
-                  <div class="insight-card-box">
-                    <div id="ins-chart1-finding" class="insight-finding-title">82% of take-home pay is allocated before 1 Nov</div>
-                    <div class="insight-headline-row">
-                      <div id="ins-chart1-headline" class="insight-headline-num tabular-nums">₹40,900 spent</div>
-                      <span id="ins-spent-pct-badge" class="insight-headline-delta good">−2% vs last cycle</span>
-                    </div>
-                    <div id="ins-income-exp-chart"></div>
-                  </div>
-
-                  <!-- Card 2: Category Spending Comparison -->
-                  <div class="insight-card-box">
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
-                      <div id="ins-chart2-finding" class="insight-finding-title" style="flex: 1;">Dining out &amp; food delivery is your largest flexible expense</div>
-                      <div style="display: flex; gap: 4px; flex-shrink: 0;">
-                        <button id="ins-cat-mode-flex" type="button" class="wb-btn active" style="padding: 2px 8px; font-size: 10.5px;" onclick="setInsightsCategoryMode('flexible')">Flexible</button>
-                        <button id="ins-cat-mode-all" type="button" class="wb-btn" style="padding: 2px 8px; font-size: 10.5px;" onclick="setInsightsCategoryMode('all')">All</button>
-                      </div>
-                    </div>
-                    <div class="insight-headline-row">
-                      <div id="ins-chart2-headline" class="insight-headline-num tabular-nums">₹5,800 on Dining</div>
-                      <span id="ins-chart2-delta" class="insight-headline-delta bad">+₹1,700 (+41%) vs last cycle</span>
-                    </div>
-                    <div id="ins-category-breakdown-container"></div>
-                    <div id="ins-category-drilldown" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle);"></div>
-                  </div>
-
-                  <!-- Card 3: Savings Goals Progress -->
-                  <div class="insight-card-box">
-                    <div id="ins-chart4-finding" class="insight-finding-title">You have funded 57% of your total ₹1L savings goals</div>
-                    <div class="insight-headline-row">
-                      <div id="ins-chart4-headline" class="insight-headline-num tabular-nums">₹57,000 saved</div>
-                      <span id="ins-chart4-delta" class="insight-headline-delta good">+₹8,000 planned this cycle</span>
-                    </div>
-                    <div id="ins-goals-progress-list"></div>
-                  </div>
-                </div>
-
-                <!-- Collapsible "See full recap" for the 6 KPI tiles -->
-                <div style="padding: 0 16px 20px 16px;">
-                  <button type="button" class="btn-secondary" style="width: 100%; height: 40px; font-size: 12.5px; margin-bottom: 12px;" onclick="toggleFullRecapTiles()">
-                    <span id="recap-toggle-label">See full recap (6 key metrics) ▼</span>
-                  </button>
-
-                  <div id="recap-kpi-tiles-container" style="display: none;">
-                    <div class="insight-stat-grid-6">
-                      <div class="insight-stat-card">
-                        <h5>Total Income</h5>
-                        <div id="ins-income-val" class="stat-value tabular-nums">₹50,000</div>
-                        <span id="ins-income-sub" style="font-size: 10.5px; color: var(--primary);">Recorded take-home</span>
-                      </div>
-                      <div class="insight-stat-card">
-                        <h5>Total Expenditure</h5>
-                        <div id="ins-expenditure-val" class="stat-value tabular-nums">₹40,900</div>
-                        <span id="ins-expenditure-sub" style="font-size: 10.5px; color: var(--text-secondary);">Paid bills + Flexible spend</span>
-                      </div>
-                      <div class="insight-stat-card">
-                        <h5>Safe to Spend</h5>
-                        <div id="ins-remaining-val" class="stat-value tabular-nums">₹15,000</div>
-                        <span id="ins-remaining-sub" style="font-size: 10.5px; color: var(--state-safe);">Safe to spend before payday</span>
-                      </div>
-                      <div class="insight-stat-card">
-                        <h5>Savings &amp; Rate</h5>
-                        <div id="ins-savings-val" class="stat-value tabular-nums">₹5,000 (10%)</div>
-                        <span id="ins-savings-sub" style="font-size: 10.5px; color: var(--text-muted);">Planned vs actual saved</span>
-                      </div>
-                      <div class="insight-stat-card">
-                        <h5>Planned Commitments</h5>
-                        <div id="ins-commitments-val" class="stat-value tabular-nums">₹38,500</div>
-                        <span id="ins-commitments-sub" style="font-size: 10.5px; color: var(--text-secondary);">₹26,500 paid · ₹12,000 due</span>
-                      </div>
-                      <div class="insight-stat-card">
-                        <h5>Budget Utilization</h5>
-                        <div id="ins-budget-util-val" class="stat-value tabular-nums">76%</div>
-                        <span id="ins-budget-util-sub" style="font-size: 10.5px; color: var(--primary);">₹14,400 of ₹19,000 plan</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 4.7 Personalized Financial Recommendations -->
-                <div id="ins-recommendations-section" style="padding: 0 16px 24px 16px;">
-                  <div class="section-header" style="padding-left: 0; padding-right: 0;">
-                    <span class="section-title">Personalized Recommendations</span>
-                  </div>
-                  <div id="ins-recommendations-list" class="recommendations-grid">
-                    <!-- Dynamically rendered via app.js -->
-                  </div>
-                </div>
-              </div>
-            </div>
 
             <!-- ==========================================================
                  SCREEN 5: PROFILE, SECURITY, PRIVACY & DATA CONTROL
@@ -856,7 +718,6 @@
                       <h3 id="profile-user-name" style="font-family: var(--font-display); font-size: 18px; font-weight: 700;">Rashika</h3>
                       <p id="profile-user-meta" style="font-size: 12px; color: var(--text-secondary);">Product Analyst · Bengaluru · Age 27</p>
                       <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px;">
-                        <span id="profile-membership-tier-badge" style="font-size: 10.5px; font-weight: 600; color: var(--primary); background: var(--primary-light); padding: 2px 8px; border-radius: 4px; display: inline-block;">Arthiva Basic Member</span>
                         <span id="profile-household-badge" style="font-size: 10.5px; font-weight: 600; color: var(--text-secondary); background: var(--bg-subtle); padding: 2px 8px; border-radius: 4px; display: inline-block;">Rashika's Household</span>
                       </div>
                     </div>
@@ -872,18 +733,6 @@
                   <span id="profile-email-display">✉️ rashika@arthiva.app</span>
                   <span id="profile-mobile-display">📱 +91 98450 12345</span>
                 </div>
-              </div>
-
-              <!-- 8. Arthiva Pro & Family Subscription Card -->
-              <div class="pro-card">
-                <h3>Arthiva Pro & Arthiva Family</h3>
-                <p>Compare Free, Pro individual analytics, and Family shared household management.</p>
-                <div class="pro-pricing">
-                  <span class="pro-price-tag">₹149<span style="font-size: 13px; font-weight: 600;">/mo</span></span>
-                  <span style="font-size: 12px; color: rgba(255,255,255,0.85);">or Family at ₹249/mo</span>
-                  <span class="pro-save-pill">Compare Plans</span>
-                </div>
-                <button class="btn-pro" onclick="switchScreen('subscription')">Upgrade to Pro & Compare Plans</button>
               </div>
 
               <!-- 1.3 Security & Authentication Section -->
@@ -995,21 +844,9 @@
                     </button>
                   </div>
                   <div style="font-size: 11px; color: var(--text-secondary); margin-top: 6px; line-height: 1.4;">
-                    Upload an unprotected PDF, CSV or Excel statement. <button type="button" class="section-link" style="font-size: 11px; padding: 0 2px; text-decoration: underline;" onclick="openUnprotectPdfFaq()">How to unprotect your bank statement PDF</button>
+                    Upload an unprotected PDF, CSV or Excel statement. If a PDF is password-protected, open it and Print/Export as PDF without a password first.
                   </div>
                 </div>
-              </div>
-
-              <!-- 6. Frequently Asked Questions (FAQ) Link Card -->
-              <div class="section-header">
-                <span class="section-title">Help & Support</span>
-              </div>
-              <div class="card card-tappable" style="padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;" onclick="switchScreen('faq')">
-                <div>
-                  <div style="font-size: 13.5px; font-weight: 700; color: var(--text-primary);">Frequently Asked Questions (21 FAQs)</div>
-                  <div style="font-size: 11.5px; color: var(--text-secondary);">Step-by-step guides on Safe to Spend, Statement PDFs, Goals & Privacy</div>
-                </div>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </div>
 
               <!-- 3.1 Export Financial Data Section: Strictly Two Text-Only Buttons ("Export PDF" & "Export CSV") -->
@@ -1054,167 +891,7 @@
 
 
 
-            <!-- ==========================================================
-                 SCREEN 7: SUBSCRIPTION COMPARISON (REQUIREMENT 8)
-                 ========================================================== -->
-            <div id="screen-subscription" class="app-screen">
-              <div class="app-header">
-                <div class="app-title-area">
-                  <button class="icon-btn" onclick="switchScreen('profile')" style="margin-right: 4px;">←</button>
-                  <div class="header-title-text">
-                    <h2>Arthiva Plans</h2>
-                    <p>Individual & Household Financial Clarity</p>
-                  </div>
-                </div>
-              </div>
 
-              <div style="padding: 0 16px 24px 16px;">
-                <!-- Billing Cycle Toggle -->
-                <div class="split-mode-toggle" style="margin-bottom: 14px;">
-                  <button id="sub-cycle-monthly" type="button" class="split-toggle-btn active" onclick="setSubscriptionBillingCycle('monthly')">Monthly Billing</button>
-                  <button id="sub-cycle-annual" type="button" class="split-toggle-btn" onclick="setSubscriptionBillingCycle('annual')">Annual (Save 44%)</button>
-                </div>
-
-                <!-- Tier 1: Arthiva Basic (Free) -->
-                <div class="sub-tier-card">
-                  <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                    <div>
-                      <h3 style="font-family: var(--font-display); font-size: 17px; font-weight: 800;">Arthiva Basic</h3>
-                      <span style="font-size: 11.5px; color: var(--text-secondary);">For solo salaried young professionals</span>
-                    </div>
-                    <div style="font-family: var(--font-display); font-size: 20px; font-weight: 800;">Free</div>
-                  </div>
-                  <ul class="sub-feature-list">
-                    <li><span>✓</span> <span>Payday-to-payday Safe to Spend calculation</span></li>
-                    <li><span>✓</span> <span>Unlimited manual bills, commitments & Quick Log</span></li>
-                    <li><span>✓</span> <span>Custom spending categories & split expense logging</span></li>
-                    <li><span>✓</span> <span>Visual Insights dashboard, CSV & PDF Recap export</span></li>
-                    <li><span>✓</span> <span>PIN, password & device biometric App-Lock</span></li>
-                  </ul>
-                  <button id="btn-select-basic" class="btn-secondary" style="height: 40px; font-size: 12.5px;" onclick="selectSubscriptionTier('Arthiva Basic')">Current Active Plan</button>
-                </div>
-
-                <!-- Tier 2: Arthiva Pro -->
-                <div class="sub-tier-card featured">
-                  <span class="sub-badge-top">Most Popular</span>
-                  <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                    <div>
-                      <h3 style="font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--primary);">Arthiva Pro</h3>
-                      <span style="font-size: 11.5px; color: var(--text-secondary);">Advanced automation & multi-cycle forecasting</span>
-                    </div>
-                    <div style="text-align: right;">
-                      <div id="pro-tier-price-text" style="font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--primary);">₹149<span style="font-size: 12px; font-weight: 600;">/mo</span></div>
-                      <div id="pro-tier-sub-text" style="font-size: 11px; color: var(--text-muted);">or ₹999/year</div>
-                    </div>
-                  </div>
-                  <ul class="sub-feature-list">
-                    <li><span>★</span> <span><strong>Everything in Basic</strong>, plus:</span></li>
-                    <li><span>✓</span> <span>Multi-goal wealth & emergency fund projections</span></li>
-                    <li><span>✓</span> <span>Automated bank statement & merchant receipt parsing</span></li>
-                    <li><span>✓</span> <span>12-month historical pay-cycle trend comparisons</span></li>
-                    <li><span>✓</span> <span>Smart grace-period & cash-flow shortfall simulator</span></li>
-                  </ul>
-                  <button id="btn-select-pro" class="btn-primary" style="height: 40px; font-size: 12.5px;" onclick="selectSubscriptionTier('Arthiva Pro')">Select Arthiva Pro (Preview)</button>
-                </div>
-
-                <!-- Tier 3: Arthiva Family -->
-                <div class="sub-tier-card">
-                  <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                    <div>
-                      <h3 style="font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--pink-accent);">Arthiva Family</h3>
-                      <span style="font-size: 11.5px; color: var(--text-secondary);">For couples, flatmates & shared Indian households</span>
-                    </div>
-                    <div style="text-align: right;">
-                      <div id="family-tier-price-text" style="font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--pink-accent);">₹249<span style="font-size: 12px; font-weight: 600;">/mo</span></div>
-                      <div id="family-tier-sub-text" style="font-size: 11px; color: var(--text-muted);">or ₹1,799/year · Up to 4 members</div>
-                    </div>
-                  </div>
-                  <ul class="sub-feature-list">
-                    <li><span>★</span> <span><strong>Everything in Pro</strong>, plus household features:</span></li>
-                    <li><span>✓</span> <span>Shared household bills (Rent, Cook, BESCOM, Wi-Fi)</span></li>
-                    <li><span>✓</span> <span>Joint family savings goals (Home downpayment, Travel)</span></li>
-                    <li><span>✓</span> <span>Privacy-first: Shared bill pool while keeping personal Safe to Spend private</span></li>
-                    <li><span>✓</span> <span>Combined household pay-cycle calendar & reminders</span></li>
-                  </ul>
-                  <button id="btn-select-family" class="btn-secondary" style="height: 40px; font-size: 12.5px; border-color: var(--pink-accent); color: var(--pink-accent);" onclick="selectSubscriptionTier('Arthiva Family')">Select Arthiva Family (Preview)</button>
-                </div>
-
-                <!-- Comparison Table: Individual vs Household -->
-                <div class="card" style="margin: 14px 0 0 0; padding: 14px;">
-                  <h4 style="font-family: var(--font-display); font-size: 14px; margin-bottom: 8px;">Plan Feature Comparison</h4>
-                  <table style="width: 100%; border-collapse: collapse; font-size: 11.5px;">
-                    <thead>
-                      <tr style="border-bottom: 1px solid var(--border-subtle); text-align: left; color: var(--text-muted);">
-                        <th style="padding: 6px 4px;">Feature</th>
-                        <th style="padding: 6px 4px; text-align: center;">Basic</th>
-                        <th style="padding: 6px 4px; text-align: center;">Pro</th>
-                        <th style="padding: 6px 4px; text-align: center;">Family</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr style="border-bottom: 1px solid var(--border-subtle);">
-                        <td style="padding: 6px 4px;">Safe-to-Spend Engine</td>
-                        <td style="text-align: center;">✓</td>
-                        <td style="text-align: center;">✓</td>
-                        <td style="text-align: center;">✓</td>
-                      </tr>
-                      <tr style="border-bottom: 1px solid var(--border-subtle);">
-                        <td style="padding: 6px 4px;">CSV & PDF Recap Export</td>
-                        <td style="text-align: center;">✓</td>
-                        <td style="text-align: center;">✓</td>
-                        <td style="text-align: center;">✓</td>
-                      </tr>
-                      <tr style="border-bottom: 1px solid var(--border-subtle);">
-                        <td style="padding: 6px 4px;">Auto-Tracking & Statement Parse</td>
-                        <td style="text-align: center;">Manual/Feed</td>
-                        <td style="text-align: center;">✓</td>
-                        <td style="text-align: center;">✓</td>
-                      </tr>
-                      <tr style="border-bottom: 1px solid var(--border-subtle);">
-                        <td style="padding: 6px 4px;">Shared Household Bills & Split</td>
-                        <td style="text-align: center;">—</td>
-                        <td style="text-align: center;">—</td>
-                        <td style="text-align: center;">Up to 4</td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 6px 4px;">Joint Household Goals</td>
-                        <td style="text-align: center;">—</td>
-                        <td style="text-align: center;">—</td>
-                        <td style="text-align: center;">✓</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 10px; line-height: 1.4;">
-                    <strong>Note:</strong> Selecting a plan updates your prototype membership tier for testing. Live recurring payment gateway billing is not charged in prototype mode.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-
-            <!-- ==========================================================
-                 SCREEN 8: FREQUENTLY ASKED QUESTIONS (REQUIREMENT 6 - 20 FAQS)
-                 ========================================================== -->
-            <div id="screen-faq" class="app-screen">
-              <div class="app-header">
-                <div class="app-title-area">
-                  <button type="button" class="icon-btn" onclick="switchScreen('profile')" style="margin-right: 4px;" aria-label="Back to Profile">←</button>
-                  <div class="header-title-text">
-                    <h2>Help & FAQs</h2>
-                    <p>Guides on Arthiva Features, Statement PDFs & Privacy</p>
-                  </div>
-                </div>
-              </div>
-
-              <div style="padding: 0 16px 24px 16px;">
-                <div class="form-group" style="margin-bottom: 12px;">
-                  <input id="faq-search-input" type="text" class="form-input" placeholder="Search questions (e.g. unprotect PDF, PIN, Safe to Spend)..." oninput="renderFAQList(this.value)">
-                </div>
-                <div id="faq-accordion-list" class="faq-list-card">
-                  <!-- 20 FAQs injected via app.js -->
-                </div>
-              </div>
-            </div>
 
             <!-- ==========================================================
                  SCREEN 6: ONBOARDING IN 60 SECONDS (3 QUESTIONS -> ESTIMATE -> APP-LOCK)
@@ -1398,11 +1075,6 @@
             <button class="nav-item" data-screen="plan" onclick="switchScreen('plan')">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
               <span>Plan</span>
-            </button>
-
-            <button class="nav-item" data-screen="insights" onclick="switchScreen('insights')">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-              <span>Insights</span>
             </button>
 
             <button class="nav-item" data-screen="profile" onclick="switchScreen('profile')">
@@ -1901,27 +1573,6 @@
         </div>
 
         <!-- ==========================================================
-             BOTTOM SHEET 8B: MORE INSIGHTS DETAIL DRAWER (REQ 4.2)
-             ========================================================== -->
-        <div id="more-insights-sheet" class="bottom-sheet">
-          <div class="sheet-handle"></div>
-          <div class="sheet-header">
-            <div>
-              <h3 id="more-insights-title">Detailed Insights</h3>
-              <p id="more-insights-subtitle">Breakdown, cycle comparison & suggested actions</p>
-            </div>
-            <button type="button" class="icon-btn" onclick="closeBottomSheet('more-insights-sheet')" aria-label="Close insights drawer">✕</button>
-          </div>
-          <div id="more-insights-body">
-            <!-- Dynamically populated via app.js -->
-          </div>
-          <div style="margin-top: 14px;">
-            <button type="button" class="btn-secondary" onclick="closeBottomSheet('more-insights-sheet')">Close</button>
-          </div>
-        </div>
-
-
-        <!-- ==========================================================
              BOTTOM SHEET: TURN ON AUTOMATIC TRACKING CONSENT
              ========================================================== -->
         <div id="turn-on-auto-track-sheet" class="bottom-sheet">
@@ -2409,8 +2060,7 @@
 
           <!-- 3.2 Short helper line under the upload button before any upload -->
           <div style="font-size: 11.5px; color: var(--text-secondary); line-height: 1.45; margin-bottom: 12px;">
-            Upload an unprotected PDF, CSV or Excel statement.
-            <button type="button" class="section-link" style="font-size: 11.5px; padding: 0 2px; text-decoration: underline;" onclick="openUnprotectPdfFaq()">How to unprotect your bank statement PDF</button>
+            Upload an unprotected PDF, CSV or Excel statement. If a PDF is password-protected, open it and Print/Export as PDF without a password first.
           </div>
 
           <!-- Upload Progress State -->
